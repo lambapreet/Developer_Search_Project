@@ -1,0 +1,25 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <main class="formPage my-xl">
+    <div class="content-box">
+      <div class="formWrapper">
+        <a class="backButton" href="{% url 'projects' %}"><i class="im im-angle-left"></i></a>
+        <br>
+
+        <form class="form" action="" method="post">
+          {% csrf_token %}
+          <h3>Confirm Delete</h3>
+          <p>Are you sure you want to delete "{{ object.title }}"?</p>
+
+          <div class="form__actions">
+            <button type="submit" class="btn btn--sub btn--lg">Confirm Delete</button>
+            <a href="{{request.GET.next}}" class="btn btn--main btn--lg">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+{% endblock content %}
+
+
